@@ -1,0 +1,243 @@
+
+
+/* CurrentProjects.scss — исправленная версия */
+
+.creative-carousal--hero {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 0 6rem;
+  background: url("../assets/img/dubai3.jpg") center/cover no-repeat;
+  border-bottom: 1px solid #ffda44;
+
+  @media (max-width: 480px) {
+    padding: 4rem 0 4rem;
+  }
+
+  .projects-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 50px;
+    font-family: "Cormorant Garamond", serif;
+    z-index: 5;
+
+    @media (max-width: 480px) {
+      font-size: 2rem;
+    }
+  }
+
+  .carousel-slider {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+
+    .swiper-slide {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+
+      /* картинка — занимает слайд, object-fit чтобы не искажать */
+      img {
+        width: 100%;
+        height: 800px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+        transition: transform 0.35s ease, filter 0.35s ease;
+        filter: brightness(0.5);
+        transform: scale(0.95);
+      }
+
+      /* затемняющий оверлей поверх картинки */
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #222327;
+        opacity: 0.7;
+        transition: opacity 0.3s ease-in-out;
+        pointer-events: none;
+      }
+
+      /* активный слайд — ярче и больше */
+      &.swiper-slide-active {
+        z-index: 2;
+
+        &::after {
+          opacity: 0.4;
+        }
+
+        img {
+          transform: scale(1.05);
+          filter: brightness(1);
+        }
+
+        .inner {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      /* эффект при наведении на боковой слайд */
+      &:not(.swiper-slide-active):hover img {
+        transform: scale(1.02);
+        filter: brightness(0.8);
+      }
+
+      /* текстовый блок — абсолютный, поверх картинки */
+      .inner {
+        position: absolute;
+        bottom: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        pointer-events: none;
+        text-align: center;
+        width: 100%;
+        max-width: 900px;
+        padding: 0 20px;
+
+        &__text {
+          margin-top: 20px;
+        }
+      } /* .inner end */
+    } /* .swiper-slide end */
+  } /* .carousel-slider end */
+
+  /* прогрессбар */
+  .slide-progress {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+
+    span {
+      font-family: "Fjalla One", sans-serif;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .swiper-pagination {
+      flex: 1;
+      height: 2px;
+      margin: 0 10px;
+      background: rgba(255, 255, 255, 0.3);
+
+      .swiper-pagination-progressbar-fill {
+        background: #fff;
+      }
+    }
+  }
+
+  /* стрелки (не скрываем ::after) — добавляем кастомный контент через ::after */
+  .swiper-button-prev,
+  .swiper-button-next {
+    position: absolute;
+    bottom: 30px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // background: transparent;
+    background-color: #ffda44;
+    border-radius: 50%;
+    color: #ffffff;
+    z-index: 6;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .swiper-button-prev {
+    right: 120px;
+
+    &::after {
+      content: '‹';
+      font-size: 50px;
+      color: #fff;
+      line-height: 1;
+      margin-top: -11px;
+    }
+  }
+
+  .swiper-button-next {
+    right: 40px;
+
+    &::after {
+      content: '›';
+      font-size: 50px;
+      color: #fff;
+      line-height: 1;
+      margin-top: -11px;
+    }
+  }
+}
+
+/* адаптив */
+@media (max-width: 991px) {
+  .creative-carousal--hero img {
+    height: 520px;
+  }
+
+  .creative-carousal--hero .inner__text h2 {
+    font-size: 7vw;
+    line-height: 7vw;
+    margin-bottom: 15px;
+
+    @media (max-width: 990px) {
+      font-size: 5vw;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .creative-carousal--hero img {
+    height: 340px;
+  }
+
+  .creative-carousal--hero .swiper-button-prev {
+    left: 40px;
+    right: auto;
+  }
+
+  .creative-carousal--hero .swiper-button-next {
+    right: 40px;
+  }
+
+  .creative-carousal--hero .inner__text h2 {
+    font-size: 3vw;
+    line-height: 3vw;
+    margin-bottom: 15px;
+  }
+}
+
+/* доп. стили, чтобы классы точно применились (если где-то переопределяют) */
+.creative-carousal--hero .inner__text { margin-top: 50px; }
+.creative-carousal--hero .slide__title { color: #ffda44; margin-bottom: 10px; }
+.creative-carousal--hero .slide__text { color: #fff; font-size: 12px; margin-bottom: 10px; }
+.creative-carousal--hero .slide__link {
+  color: #ffda44;
+  text-decoration: underline;
+  transition: color 0.3s ease; // плавный переход
+
+  &:hover {
+    color: #ffffff;
+  }
+}

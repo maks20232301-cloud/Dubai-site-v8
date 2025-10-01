@@ -1,0 +1,131 @@
+.company {
+  position: relative;
+  padding: 6rem 0 6rem;
+  background-color: #071225;
+
+  @media (max-width: 540px) {
+      padding: 4rem 0 4rem;
+  }
+
+  .company__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    flex-wrap: wrap;
+
+      @media (max-width: 1400px) {
+        max-width: 90%;
+      }
+  }
+
+  .company__left {
+    flex: 1 1 50%;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    padding: 2rem;
+
+    @media (max-width: 480px) {
+        // font-size: 0.9rem;
+        padding: 1rem;
+      }
+
+    .company__title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+
+      @media (max-width: 480px) {
+        font-size: 2.0rem;
+      }
+
+      @media (max-width: 480px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .company__desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      color: #ddd;
+
+      @media (max-width: 480px) {
+        font-size: 0.9rem;
+      }
+
+      // @media (max-width: 414px) {
+      //   font-size: 0.7rem;
+      // }
+    }
+  }
+
+  .company__right {
+    flex: 1 1 40%;
+    position: relative;
+
+    .company__image-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+      .company__image-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        transition: background 0.3s ease;
+      }
+
+      .company__image {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.6s ease;
+        transform: scale(1);
+      }
+
+      &:hover {
+        .company__image {
+          transform: scale(1.1);
+        }
+
+        .company__image-overlay {
+          background: rgba(0, 0, 0, 0.3);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 992px) {
+    .company__container {
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .company__left,
+    .company__right {
+      flex: 1 1 100%;
+    }
+
+    .company__title {
+      font-size: 2rem;
+    }
+
+    .company__desc {
+      font-size: 1rem;
+    }
+  }
+}

@@ -1,0 +1,147 @@
+.header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  background-color: #040c19;
+
+  &__container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  &__nav {
+    ul {
+      list-style: none;
+    }
+  }
+
+  &__socials {
+    .social__link {
+      display: inline-block;
+      margin-left: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &.telegram {
+        color: #0088cc;
+
+        &:hover {
+          color: #3fb6f1;
+        }
+      }
+
+      &.viber {
+        color: #665cac;
+
+        &:hover {
+          color: #8b76e0;
+        }
+      }
+    }
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  &__item {
+    position: relative;
+
+    &.active .submenu {
+      max-height: 200px;
+      opacity: 1;
+    }
+  }
+
+  &__link {
+    color: #fff;
+    cursor: pointer;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #ffda44;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: #ffda44;
+      transition: width 0.3s ease;
+    }
+
+    &:hover::before {
+      width: 100%;
+    }
+  }
+}
+
+.submenu {
+  list-style: none;
+  position: absolute;
+  top: 150%;
+  left: 0;
+  background: #1a1f2d;
+  padding: 0 0 10px;
+  min-width: 225px;
+  border-radius: 4px;
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: all 0.4s ease;
+
+  li {
+    a {
+      display: block;
+      padding: 12px 20px;
+      color: #fff;
+      transition: background 0.3s;
+
+      &:hover {
+        background: #242b3d;
+      }
+    }
+  }
+}
+
+.contacts {
+  &__phone {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #ffda44;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 13px;
+    }
+  }
+}

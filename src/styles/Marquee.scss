@@ -1,0 +1,91 @@
+// .marquee {
+//     height: 60px;
+//     background: #ffda44;
+//     overflow: hidden;
+//     display: flex;
+//     align-items: center;
+//     position: relative;
+
+//     &__inner {
+//         display: flex;
+//         width: max-content;
+//         animation: marquee 15s linear infinite;
+//     }
+
+//     span {
+//         font-size: 1.2rem;
+//         font-weight: 600;
+//         color: #040c19;
+//         padding-right: 200px;
+//         white-space: nowrap;
+//     }
+// }
+
+// @keyframes marquee {
+//     0% {
+//         transform: translateX(0);
+//     }
+
+//     100% {
+//         transform: translateX(-50%);
+//     }
+// }
+
+
+
+.marquee {
+  height: 60px;
+  background: #ffda44;
+//   background: #040c19;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  // Градиентные края
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100px; // ширина зоны затухания
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, #ffda44 30%, transparent 100%);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, #ffda44 30%, transparent 100%);
+  }
+
+  &__inner {
+    display: flex;
+    width: max-content;
+    animation: marquee 15s linear infinite;
+  }
+
+  span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #040c19; // золотистый текст
+    padding-right: 60px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

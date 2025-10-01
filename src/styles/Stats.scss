@@ -1,0 +1,41 @@
+
+
+
+.stats {
+  padding: 6rem 0 6rem;
+//   background: #040c19;
+  background: linear-gradient(156deg, rgb(5 15 33) 0%, rgb(3, 18, 43) 100%);
+  text-align: center;
+
+  @media (max-width: 799px) {
+    padding: 4rem 0 4rem;
+  }
+
+  .stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+
+    .stat-card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgb(0 0 0 / 10%);
+      width: 200px;
+
+      .stat-value {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #040c19;
+        margin-bottom: 10px;
+        transition: all 0.3s ease-out;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        color: #333;
+      }
+    }
+  }
+}
